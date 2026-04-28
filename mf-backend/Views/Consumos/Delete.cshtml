@@ -1,0 +1,35 @@
+@model mf_backend.Models.Consumo
+
+@{
+    ViewData["Title"] = "Excluir consumo";
+}
+
+<section class="page-hero">
+    <div>
+        <h1>Excluir consumo</h1>
+        <p>Confirme a remoção do registro.</p>
+    </div>
+</section>
+
+<section class="form-surface">
+    <h3 class="mb-3">Tem certeza que deseja excluir este consumo?</h3>
+    <dl class="row details-list">
+        <dt class="col-sm-3">Veículo</dt>
+        <dd class="col-sm-9">@Model.Veiculo?.Nome</dd>
+        <dt class="col-sm-3">Km</dt>
+        <dd class="col-sm-9">@Model.Km</dd>
+        <dt class="col-sm-3">Valor</dt>
+        <dd class="col-sm-9">@Model.Valor.ToString("C")</dd>
+        <dt class="col-sm-3">Data</dt>
+        <dd class="col-sm-9">@Model.Data.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-3">Descrição</dt>
+        <dd class="col-sm-9">@Model.Descricao</dd>
+    </dl>
+
+    <form asp-action="Delete" class="d-flex gap-2">
+        <input type="hidden" asp-for="Id" />
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Excluir</button>
+        <a asp-action="Index" class="btn btn-outline-soft">Cancelar</a>
+    </form>
+</section>

@@ -1,0 +1,31 @@
+@model mf_backend.Models.Veiculo
+
+@{
+    ViewData["Title"] = "Detalhes do veículo";
+}
+
+<section class="page-hero">
+    <div>
+        <h1>Detalhes do veículo</h1>
+        <p>Visualização completa do cadastro.</p>
+    </div>
+    <div class="page-actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brand">Editar</a>
+        <a asp-action="Index" class="btn btn-outline-soft">Voltar</a>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-body">
+        <dl class="row details-list mb-0">
+            <dt class="col-sm-3">Nome</dt>
+            <dd class="col-sm-9">@Model.Nome</dd>
+            <dt class="col-sm-3">Placa</dt>
+            <dd class="col-sm-9">@Model.Placa</dd>
+            <dt class="col-sm-3">Ano fabricação</dt>
+            <dd class="col-sm-9">@Model.AnoFabricacao</dd>
+            <dt class="col-sm-3">Ano modelo</dt>
+            <dd class="col-sm-9">@Model.AnoModelo</dd>
+        </dl>
+    </div>
+</section>

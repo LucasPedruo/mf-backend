@@ -1,0 +1,52 @@
+@model IEnumerable<mf_backend.Models.Consumo>
+
+@{
+    ViewData["Title"] = "Consumos";
+}
+
+<section class="page-hero">
+    <div>
+        <div class="hero-badge mb-2">Movimento</div>
+        <h1>Consumos</h1>
+        <p>Registros de abastecimento e uso por veículo.</p>
+    </div>
+    <div class="page-actions">
+        <a asp-action="Create" class="btn btn-brand">Novo consumo</a>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="table-responsive">
+        <table class="table table-dark-surface align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Veículo</th>
+                    <th>Km</th>
+                    <th>Valor</th>
+                    <th>Data</th>
+                    <th>Descrição</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Veiculo?.Nome</td>
+                        <td>@item.Km</td>
+                        <td>@item.Valor.ToString("C")</td>
+                        <td>@item.Data.ToString("dd/MM/yyyy")</td>
+                        <td>@item.Descricao</td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-soft">Editar</a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-soft">Detalhes</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger-soft">Excluir</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

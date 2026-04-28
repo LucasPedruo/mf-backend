@@ -1,0 +1,43 @@
+@model Microsoft.AspNetCore.Identity.IdentityUser
+
+@{
+    ViewData["Title"] = "Editar usuário";
+    var roles = ViewBag.Roles as List<string>;
+    var currentRoles = ViewBag.UserRoles as IEnumerable<string>;
+}
+
+<section class="page-hero">
+    <div>
+        <div class="hero-badge mb-2">Administração</div>
+        <h1>Editar usuário</h1>
+        <p>Altere o papel da conta selecionada.</p>
+    </div>
+</section>
+
+<section class="form-surface">
+    <form asp-action="Edit" method="post" class="row g-3">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="col-12">
+            <label class="form-label">Usuário</label>
+            <input class="form-control" value="@Model.Email" disabled />
+        </div>
+        <div class="col-12">
+            <label class="form-label">Papel atual</label>
+            <input class="form-control" value="@string.Join(", ", currentRoles ?? Enumerable.Empty<string>())" disabled />
+        </div>
+        <div class="col-12">
+            <label for="role" class="form-label">Novo papel</label>
+            <select name="role" id="role" class="form-select">
+                <option value="">Selecione</option>
+                @foreach (var role in roles ?? new List<string>())
+                {
+                    <option value="@role">@role</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-brand">Salvar</button>
+            <a asp-action="Index" class="btn btn-outline-soft">Voltar</a>
+        </div>
+    </form>
+</section>

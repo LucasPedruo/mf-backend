@@ -1,0 +1,33 @@
+@model mf_backend.Models.Veiculo
+
+@{
+    ViewData["Title"] = "Excluir veículo";
+}
+
+<section class="page-hero">
+    <div>
+        <h1>Excluir veículo</h1>
+        <p>Confirme a remoção do cadastro.</p>
+    </div>
+</section>
+
+<section class="form-surface">
+    <h3 class="mb-3">Tem certeza que deseja excluir este veículo?</h3>
+    <dl class="row details-list">
+        <dt class="col-sm-3">Nome</dt>
+        <dd class="col-sm-9">@Model.Nome</dd>
+        <dt class="col-sm-3">Placa</dt>
+        <dd class="col-sm-9">@Model.Placa</dd>
+        <dt class="col-sm-3">Ano fabricação</dt>
+        <dd class="col-sm-9">@Model.AnoFabricacao</dd>
+        <dt class="col-sm-3">Ano modelo</dt>
+        <dd class="col-sm-9">@Model.AnoModelo</dd>
+    </dl>
+
+    <form asp-action="Delete" class="d-flex gap-2">
+        <input type="hidden" asp-for="Id" />
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Excluir</button>
+        <a asp-action="Index" class="btn btn-outline-soft">Cancelar</a>
+    </form>
+</section>

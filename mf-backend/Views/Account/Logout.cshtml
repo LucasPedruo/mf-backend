@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Sair";
+}
+
+<div class="auth-shell">
+    <section class="page-hero">
+        <div>
+            <div class="hero-badge mb-2">Sessão</div>
+            <h1>Encerrar sessão</h1>
+            <p>Confirme para sair da aplicação.</p>
+        </div>
+    </section>
+
+    <section class="auth-card">
+        <p class="mb-4">Você será desconectado do sistema.</p>
+        <form asp-action="Logout" method="post" class="d-flex gap-2">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-brand">Sair</button>
+            <a asp-controller="Veiculos" asp-action="Index" class="btn btn-outline-soft">Cancelar</a>
+        </form>
+    </section>
+</div>

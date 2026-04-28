@@ -1,0 +1,50 @@
+@model IEnumerable<mf_backend.Models.Veiculo>
+
+@{
+    ViewData["Title"] = "Veículos";
+}
+
+<section class="page-hero">
+    <div>
+        <div class="hero-badge mb-2">Frota</div>
+        <h1>Veículos</h1>
+        <p>Cadastro e gestão da frota.</p>
+    </div>
+    <div class="page-actions">
+        <a asp-action="Create" class="btn btn-brand">Novo veículo</a>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="table-responsive">
+        <table class="table table-dark-surface align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Placa</th>
+                    <th>Ano fabricação</th>
+                    <th>Ano modelo</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr style="cursor:pointer" onclick="location.href='@Url.Action("Relatorio", "Veiculos", new { id = item.Id })'">
+                        <td>@item.Nome</td>
+                        <td>@item.Placa</td>
+                        <td>@item.AnoFabricacao</td>
+                        <td>@item.AnoModelo</td>
+                        <td class="text-end">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-soft" onclick="event.stopPropagation();">Editar</a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-soft" onclick="event.stopPropagation();">Detalhes</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger-soft" onclick="event.stopPropagation();">Excluir</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

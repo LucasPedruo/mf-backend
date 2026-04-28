@@ -1,8 +1,39 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Início";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="page-hero">
+    <div>
+        <div class="hero-badge mb-2">Dashboard</div>
+        <h1>Gestão de frota e consumos</h1>
+        <p>Centralize veículos, abastecimentos e relatórios em um único fluxo.</p>
+    </div>
+    <div class="page-actions">
+        <a asp-controller="Veiculos" asp-action="Index" class="btn btn-brand">Ver veículos</a>
+        <a asp-controller="Consumos" asp-action="Index" class="btn btn-outline-soft">Ver consumos</a>
+    </div>
+</section>
+
+<section class="row g-3">
+    <div class="col-12 col-md-4">
+        <div class="metric-card">
+            <div class="metric-label">Veículos</div>
+            <div class="metric-value">Cadastro completo</div>
+            <p class="mb-0 text-muted">Acompanhe a frota e o relatório por veículo.</p>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="metric-card">
+            <div class="metric-label">Consumos</div>
+            <div class="metric-value">Entradas rápidas</div>
+            <p class="mb-0 text-muted">Registre km, valor, data e descrição com poucos campos.</p>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="metric-card">
+            <div class="metric-label">Acesso</div>
+            <div class="metric-value">Login e logout</div>
+            <p class="mb-0 text-muted">Proteção por autenticação com cadastro de usuários.</p>
+        </div>
+    </div>
+</section>

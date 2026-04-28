@@ -1,0 +1,75 @@
+@model mf_backend.Models.RelatorioVeiculoViewModel
+
+@{
+    ViewData["Title"] = "Relatório do veículo";
+    var veiculo = ViewBag.Veiculo as mf_backend.Models.Veiculo;
+    decimal total = ViewBag.Total ?? 0m;
+}
+
+<section class="page-hero">
+    <div>
+        <div class="hero-badge mb-2">Relatório</div>
+        <h1>Relatório do veículo</h1>
+        <p>@veiculo?.Nome - @veiculo?.Placa</p>
+    </div>
+    <div class="page-actions">
+        <a asp-action="Index" class="btn btn-outline-soft">Voltar</a>
+    </div>
+</section>
+
+<section class="panel mb-3">
+    <div class="panel-body">
+        <div class="metric-grid row row-cols-1 row-cols-md-4 g-3">
+            <div class="col">
+                <div class="metric-card">
+                    <div class="metric-label">Veículo</div>
+                    <div class="metric-value">@veiculo?.Nome</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="metric-card">
+                    <div class="metric-label">Placa</div>
+                    <div class="metric-value">@veiculo?.Placa</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="metric-card">
+                    <div class="metric-label">Total consumido</div>
+                    <div class="metric-value">@total.ToString("C")</div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="metric-card">
+                    <div class="metric-label">Registros</div>
+                    <div class="metric-value">@Model.Consumos.Count</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="table-responsive">
+        <table class="table table-dark-surface align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Km</th>
+                    <th>Valor</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Consumos)
+                {
+                    <tr>
+                        <td>@item.Data.ToString("dd/MM/yyyy")</td>
+                        <td>@item.Km</td>
+                        <td>@item.Valor.ToString("C")</td>
+                        <td>@item.Descricao</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

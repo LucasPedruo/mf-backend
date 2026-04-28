@@ -1,0 +1,49 @@
+@model mf_backend.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Cadastro";
+}
+
+<div class="auth-shell">
+    <section class="page-hero">
+        <div>
+            <div class="hero-badge mb-2">Cadastro</div>
+            <h1>Cadastrar usuário</h1>
+            <p>Crie seu acesso para usar o sistema.</p>
+        </div>
+    </section>
+
+    <section class="auth-card">
+        <form asp-action="Register" class="row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-12">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="ConfirmPassword" class="form-label"></label>
+                <input asp-for="ConfirmPassword" class="form-control" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+            </div>
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-brand">Cadastrar</button>
+                <a asp-action="Login" class="btn btn-outline-soft">Já tenho conta</a>
+            </div>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
